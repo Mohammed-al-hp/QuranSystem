@@ -1,0 +1,75 @@
+﻿/* Custom CSS for Quran System - Based on the Image */
+
+/* 1. Base Setup and Font */
+body {
+    font-family: 'Tajawal', sans-serif;
+    background-color: #f7f7f7; /* لون الخلفية الخفيف */
+    color: #333;
+}
+
+/* 2. Layout Structure (Flexbox for Sidebar and Main Content) */
+.main-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* 3. Sidebar Styling */
+.sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    transition: all 0.3s;
+    border-radius: 10px;
+    margin: 15px;
+    height: 97vh; /* ليكون على طول الشاشة */
+}
+
+    .sidebar .nav-link {
+        color: #555;
+        padding: 10px 15px;
+        margin-bottom: 5px;
+        border-radius: 8px;
+        transition: background-color 0.3s, color 0.3s;
+    }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background-color: #e5f6e7; /* لون أخضر فاتح للخلفية عند التحديد */
+            color: #00796b; /* لون أخضر غامق للنص */
+            font-weight: 700;
+        }
+
+        .sidebar .nav-link i {
+            margin-left: 10px;
+            font-size: 1.1rem;
+        }
+
+.sidebar-heading {
+    color: #00796b !important;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+/* 4. Main Content Area */
+.main-content {
+    padding: 0;
+    margin: 15px;
+}
+
+header.navbar {
+    border-radius: 10px;
+    height: 70px;
+    position: sticky;
+    top: 15px;
+    z-index: 1000;
+}
+
+/* 5. Custom Colors and Utility Classes */
+.text-success {
+    color: #00796b !important; /* الأخضر الغامق للنظام */
+}
+
+.bg-success {
+    background-color: #00796b !important;
+}
+
+/* You will need more CSS to style the cards and charts later */

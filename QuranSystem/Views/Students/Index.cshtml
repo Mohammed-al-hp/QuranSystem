@@ -1,0 +1,69 @@
+﻿@model IEnumerable<QuranSystem.Models.Student>
+
+@{
+    ViewData["Title"] = "إدارة بيانات الطلاب";
+}
+
+<div class="page-header">
+    <h3 class="text-success" style="font-weight: 700;">👨‍🎓 @ViewData["Title"]</h3>
+    <hr />
+</div>
+
+<div class="card shadow-sm p-4 mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <a asp-action="Create" class="btn btn-success">
+            <i class="fas fa-user-plus me-2"></i> إضافة طالب جديد
+        </a>
+
+        <!-- نموذج البحث -->
+        <form method="get" class="d-flex w-50">
+            <input type="text" name="search" class="form-control" placeholder="البحث في اسم الطالب أو رقم الهاتف..." value="@Request.Query["search"]" />
+            <button class="btn btn-outline-secondary" type="submit">
+                <i class="fas fa-search"></i>
+            </button>
+        </form>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover table-striped">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="text-success">@Html.DisplayNameFor(model => model.Name)</th>
+                        <th class="text-success">@Html.DisplayNameFor(model => model.Phone)</th>
+                        <th class="text-success">الحلقة</th>
+                        <th class="text-success">الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Phone)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Halaqa.Name)</td>
+                            <td>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary me-2" title="تعديل">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info me-2" title="تفاصيل">
+                                    <i class="fas fa-info-circle"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger" title="حذف">
+                                    <i class="fas fa-trash-alt"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center">
+            <i class="fas fa-info-circle"></i> لا توجد طلاب مسجلين حالياً.
+        </div>
+    }
+</div>

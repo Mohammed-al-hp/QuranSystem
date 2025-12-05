@@ -1,0 +1,50 @@
+﻿@model QuranSystem.Models.Student
+
+@{
+    ViewData["Title"] = "حذف الطالب: " + Model.Name;
+}
+
+<h3 class="text-danger mb-4" style="font-weight: 700;">⚠️ تأكيد الحذف</h3>
+<hr />
+
+<div class="alert alert-danger shadow-sm col-md-8">
+    <h5>هل أنت متأكد أنك تريد حذف الطالب **"@Model.Name"** نهائياً؟</h5>
+    <p>سيؤدي حذف الطالب إلى حذف جميع سجلات متابعته وحفظه.</p>
+</div>
+
+<div class="card shadow-sm p-4 col-md-8 border border-danger">
+    <h5 class="card-title mb-4 text-danger">تفاصيل الطالب المراد حذفه</h5>
+
+    <dl class="row">
+        <dt class="col-sm-4 text-muted">
+            @Html.DisplayNameFor(model => model.Name)
+        </dt>
+        <dd class="col-sm-8" style="font-weight: 600;">
+            @Html.DisplayFor(model => model.Name)
+        </dd>
+
+        <dt class="col-sm-4 text-muted">
+            @Html.DisplayNameFor(model => model.Phone)
+        </dt>
+        <dd class="col-sm-8" style="font-weight: 600;">
+            @Html.DisplayFor(model => model.Phone)
+        </dd>
+
+        <dt class="col-sm-4 text-muted">
+            الحلقة المسجل بها
+        </dt>
+        <dd class="col-sm-8" style="font-weight: 600;">
+            @Html.DisplayFor(model => model.Halaqa.Name)
+        </dd>
+    </dl>
+
+    <form asp-action="Delete" class="mt-4">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger me-3">
+            <i class="fas fa-trash-alt me-2"></i> تأكيد الحذف
+        </button>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="fas fa-list-alt me-2"></i> إلغاء والعودة
+        </a>
+    </form>
+</div>

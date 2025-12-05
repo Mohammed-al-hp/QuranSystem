@@ -1,0 +1,112 @@
+﻿// نضع هذا في أول سطر بالملف
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - منظومة إدارة حلقات تحفيظ القرآن</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.rtl.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/QuranSystem.styles.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+<body>
+    <div class="main-container">
+        <aside class="sidebar bg-white p-3 shadow">
+            <div class="logo text-center mb-5">
+                <i class="fas fa-quran fa-2x text-success"></i>
+                <h5 class="mt-2 text-dark" style="font-weight: 700;">منظومة إدارة</h5>
+            </div>
+            <!-- بداية القائمة الجانبية -->
+            <nav class="side-nav">
+
+                <!-- 1. هذا الرابط يظهر للجميع (لا يوجد شرط قبله) -->
+                <ul class="nav flex-column mb-2">
+                    <li class="nav-item">
+                        <a class="nav-link active" asp-controller="Home" asp-action="Index">
+                            <i class="fas fa-chart-line"></i> لوحة التحكم
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- 2. منطقة المدير فقط (Admin) -->
+                <!-- الشرط: هل المستخدم يملك صلاحية Admin؟ -->
+                @if (User.IsInRole("Admin"))
+                {
+                    <h6 class="sidebar-heading px-3 mt-3 mb-1 text-muted">
+                        <span>إدارة النظام (للمدير)</span>
+                    </h6>
+                    <ul class="nav flex-column mb-2">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Halaqas" asp-action="Index">
+                                <i class="fas fa-mosque"></i> إدارة الحلقات
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Students" asp-action="Index">
+                                <i class="fas fa-user-graduate"></i> إدارة الطلاب
+                            </a>
+                        </li>
+                        <!-- رابط المعلمين سنضيفه لاحقاً -->
+                    </ul>
+                }
+
+                <!-- 3. منطقة العمليات اليومية (Admin + Teacher) -->
+                <!-- الشرط: هل المستخدم Admin أو Teacher؟ -->
+                @if (User.IsInRole("Admin") || User.IsInRole("Teacher"))
+                {
+                    <h6 class="sidebar-heading px-3 mt-3 mb-1 text-muted">
+                        <span>المتابعة اليومية</span>
+                    </h6>
+                    <ul class="nav flex-column mb-2">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="ProgressRecords" asp-action="Index">
+                                <i class="fas fa-book-open"></i> تسجيل الحفظ
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Attendance" asp-action="Index">
+                                <i class="fas fa-calendar-check"></i> الحضور والغياب
+                            </a>
+                        </li>
+                    </ul>
+                }
+
+            </nav>
+            <!-- نهاية القائمة الجانبية -->
+        </aside>
+
+        <main class="main-content flex-grow-1">
+            <header class="navbar navbar-expand-lg navbar-light bg-white shadow-sm p-3 mb-4">
+                <div class="container-fluid">
+                    <h5 class="mb-0">@ViewData["Title"]</h5>
+                    <div class="d-flex align-items-center">
+
+                        <partial name="_LoginPartial" />
+                        <div class="input-group">
+                            <input type="text" class="form-control me-2" placeholder="بحث..." aria-label="Search" style="width: 150px;" />
+                            <span class="input-group-text bg-white border-0"><i class="fas fa-search text-secondary"></i></span>
+                        </div>
+
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-body p-4">
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
